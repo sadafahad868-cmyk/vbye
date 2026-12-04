@@ -26,6 +26,8 @@ import Notifications from './pages/Notifications';
 import ThemeStudio from './pages/ThemeStudio';
 import Store from './pages/Store';
 import Admin from './pages/Admin';
+import StoryPage from './pages/StoryPage';
+import StoryComposer from './pages/StoryComposer';
 
 function Setup() {
   return (
@@ -57,6 +59,9 @@ export default function App() {
         <Route path="/explore" element={P(<Explore />)} />
         <Route path="/reels" element={P(<ReelsFeed />)} />
         <Route path="/reels/new" element={P(<ReelUpload />)} />
+        <Route path="/stories/new" element={P(<StoryComposer />)} />
+        <Route path="/stories/:userId" element={P(<StoryPage />)} />
+        <Route path="/highlights/:highlightId" element={P(<StoryPage />)} />
         <Route path="/chats" element={P(<ChatList />)} />
         <Route path="/chats/new" element={P(<NewChat />)} />
         <Route path="/chats/:id" element={P(<ChatRoom />)} />

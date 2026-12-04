@@ -1,3 +1,5 @@
+import { logError } from './logError';
+
 const RESERVED = ['admin','vybe','support','help','settings','login','signup','api','root','u','profile','explore','reels','chats','moderator','official'];
 
 export function validateUsername(u) {
@@ -15,6 +17,7 @@ export function validatePassword(p) {
   return '';
 }
 export function friendlyAuthError(error) {
+  logError('auth', error);
   const m = (error?.message || '').toLowerCase();
   if (m.includes('invalid login')) return 'Email or password is incorrect.';
   if (m.includes('not confirmed')) return 'Verify your email first. Check your inbox for the link.';
@@ -25,6 +28,7 @@ export function friendlyAuthError(error) {
 }
 
 export function friendlyError(error) {
+  logError('request', error);
   const m = (error?.message || '').toLowerCase();
   if (m.includes('rate_limit')) return 'You are doing that too fast. Try again in a little while.';
   if (error?.code === '23505' || m.includes('duplicate')) return 'Already done.';

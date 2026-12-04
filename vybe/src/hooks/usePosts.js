@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
+import { logError } from '../lib/logError';
 
 const PAGE = 10;
 
@@ -15,11 +16,12 @@ export function usePosts({ mode, author = null, post = null }) {
     const { data, error } = await supabase.rpc('get_posts', {
       p_mode: mode, p_author: author, p_post: post, p_before: before ?? null, p_limit: PAGE,
     });
-    if (error) { setBusy(false); setState('error'); return; }
+    if (error) { logError('load_posts', error); setBusy(false); setState('error'); return; }
     const paths = data.map((p) => p.image_path).filter(Boolean);
     const urls = {};
     if (paths.length) {
-      const { data: signed } = await supabase.storage.from('post-images').createSignedUrls(paths, 3600);
+      const { data: signed, error: signError } = await supabase.storage.from('post-images').createSignedUrls(paths, 3600);
+      if (signError) logError('sign_post_images', signError);
       (signed || []).forEach((x) => { if (x.signedUrl) urls[x.path] = x.signedUrl; });
     }
     const rows = data.map((p) => ({ ...p, image_url: urls[p.image_path] || null }));

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Composer from '../components/Composer';
 import PostList from '../components/PostList';
+import StoryTray from '../components/StoryTray';
 
 function FeedEmpty() {
   const [name, setName] = useState('');
@@ -25,6 +26,7 @@ export default function Home() {
   const [v, setV] = useState(0);
   return (
     <>
+      <StoryTray />
       <Composer onPosted={() => setV(v + 1)} />
       <PostList key={v} mode="feed" empty={<FeedEmpty />} />
     </>

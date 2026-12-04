@@ -1,0 +1,2 @@
+-- VYBE Phase 9: grants and hardening.
+-- Add the reviewed Phase 9 SQL statements here before applying this migration.

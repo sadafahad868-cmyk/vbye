@@ -1,0 +1,56 @@
+/* VYBE stories: deep charcoal, burgundy, soft pink, warm white */
+.story-tray{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.story-tray::-webkit-scrollbar{display:none}
+.story-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto;width:70px;color:inherit;text-decoration:none}
+.story-ring{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;padding:3px;background:#3a2a2d}
+.story-ring.unseen{background:linear-gradient(135deg,#C98289,#722F37 55%,#FFF1DC)}
+.story-ring.close{background:linear-gradient(135deg,#6fcf97,#2f7d4f)}
+.story-ring.seen{background:#4a3a3d}
+.story-ring.none{background:transparent;border:2px dashed #C98289}
+.story-ring .avatar{border:2px solid #211719}
+.story-plus{position:absolute;right:4px;top:42px;width:22px;height:22px;border-radius:50%;background:#722F37;color:#FFF1DC;display:grid;place-items:center;font-weight:700;border:2px solid #211719;text-decoration:none}
+.story-name{font-size:12px;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#FFF1DC;opacity:.9}
+.story-err{color:#e9a3aa;font-size:12px;align-self:center}
+
+.story-viewer{position:fixed;inset:0;z-index:1000;background:#000;display:flex;flex-direction:column;touch-action:manipulation;user-select:none;-webkit-user-select:none;padding-top:env(safe-area-inset-top,0)}
+.story-viewer.center{align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;color:#FFF1DC;background:#211719}
+.story-bars{display:flex;gap:4px;padding:8px 10px 0;z-index:3}
+.story-bar{flex:1;height:3px;border-radius:2px;background:rgba(255,241,220,.3);overflow:hidden}
+.story-bar i{display:block;height:100%;background:#FFF1DC}
+.story-head{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#FFF1DC;z-index:3}
+.story-who{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+.story-x{margin-left:auto;background:none;border:0;color:#FFF1DC;font-size:20px;padding:6px 10px}
+.cf-badge{background:#2f7d4f;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px}
+.story-stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+.story-stage img,.story-stage video{width:100%;height:100%;object-fit:contain;background:#000}
+.story-text{font:800 clamp(24px,7vw,40px)/1.2 Fraunces,serif;color:#FFF1DC;text-align:center;padding:28px;overflow-wrap:anywhere;margin:0}
+.story-fail{color:#FFF1DC}
+.story-overlay{position:absolute;font:700 28px/1.1 Inter,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.5);pointer-events:none;white-space:pre-wrap;text-align:center}
+.music-sticker{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;background:rgba(33,23,25,.78);color:#FFF1DC;backdrop-filter:blur(6px)}
+.music-sticker div{display:flex;flex-direction:column;line-height:1.15}.music-sticker small{opacity:.75}
+.music-sticker.minimal{background:transparent;padding:0}.music-sticker.neon{box-shadow:0 0 14px #C98289;border:1px solid #C98289}
+.music-sticker.vinyl{background:#722F37;border-radius:999px}.music-sticker.lyrics{background:#FFF1DC;color:#211719}
+.story-mentions{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
+.story-mentions a{background:rgba(114,47,55,.85);color:#FFF1DC;padding:3px 10px;border-radius:999px;font-size:13px;text-decoration:none}
+.story-note{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:#722F37;color:#FFF1DC;padding:8px 14px;border-radius:999px;font-size:13px;z-index:5}
+.story-foot{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0));background:linear-gradient(transparent,rgba(0,0,0,.6));z-index:3}
+.story-react{display:flex;justify-content:space-between;margin-bottom:8px}
+.story-react button{background:none;border:0;font-size:26px;padding:4px 6px;border-radius:50%;transition:transform .15s}
+.story-react button.on{transform:scale(1.35)}
+.story-reply{display:flex;gap:8px}.story-reply input{flex:1;border-radius:999px;border:1px solid #C98289;background:rgba(33,23,25,.7);color:#FFF1DC;padding:10px 14px}
+.story-owner{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.story-sheet{position:absolute;left:0;right:0;bottom:0;max-height:70%;overflow:auto;background:#211719;color:#FFF1DC;border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0));z-index:6;display:flex;flex-direction:column;gap:8px}
+.story-sheet-head{display:flex;justify-content:space-between;align-items:center}.story-sheet-head button{background:none;border:0;color:inherit;font-size:18px}
+.sheet-row{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 4px;color:inherit;text-decoration:none;background:none;border:0;text-align:left;width:100%}
+.sheet-row span:nth-child(2){flex:1}
+
+.story-composer{display:flex;flex-direction:column;gap:12px}
+.story-preview{aspect-ratio:9/16;max-height:55vh;border-radius:20px;background:#2c2023;display:grid;place-items:center;overflow:hidden}
+.story-preview img,.story-preview video{width:100%;height:100%;object-fit:contain}
+.story-preview.text textarea{width:100%;height:100%;background:transparent;border:0;color:#FFF1DC;text-align:center;font:800 28px/1.25 Fraunces,serif;padding:24px;resize:none;outline:none}
+.story-preview.text textarea::placeholder{color:rgba(255,241,220,.6)}
+.seg{display:flex;background:#2c2023;border-radius:999px;padding:4px}.seg button{flex:1;border:0;background:none;color:#FFF1DC;padding:8px;border-radius:999px}.seg .on{background:#722F37}
+.bg-row{display:flex;gap:10px}.bg-dot{width:34px;height:34px;border-radius:50%;border:2px solid transparent}.bg-dot.on{border-color:#FFF1DC}
+.progress{position:relative;height:30px;border-radius:999px;background:#2c2023;overflow:hidden}
+.progress i{position:absolute;inset:0 auto 0 0;background:#722F37;transition:width .2s}
+.progress span{position:relative;display:block;text-align:center;line-height:30px;font-size:13px;color:#FFF1DC}

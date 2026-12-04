@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { friendlyError } from '../lib/validate';
 import { resizeImage } from '../lib/image';
+import { logError } from '../lib/logError';
 
 const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
@@ -36,7 +37,7 @@ export default function Composer({ onPosted }) {
         image_path = `${user.id}/${crypto.randomUUID()}.jpg`;
         const { error } = await supabase.storage.from('post-images').upload(image_path, blob, { contentType: 'image/jpeg' });
         if (error) throw error;
-      } catch { setBusy(false); return setErr('Could not upload the photo. Try a smaller image.'); }
+      } catch (error) { logError('upload_post_image', error); setBusy(false); return setErr('Could not upload the photo. Try a smaller image.'); }
     }
     const { error } = await supabase.from('posts').insert({ author_id: user.id, body: text || null, image_path });
     if (error) {
