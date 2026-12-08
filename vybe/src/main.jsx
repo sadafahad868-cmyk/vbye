@@ -4,6 +4,7 @@ import App from './App.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { isNative, initNative } from './native.js';
 import './styles.css';
+import './theme.css';
 
 try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch { /* ignore */ }
 

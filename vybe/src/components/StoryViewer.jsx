@@ -21,7 +21,7 @@ function Overlays({ items }) {
   ));
 }
 
-export default function StoryViewer({ stories: initial, author, onClose, onEnd }) {
+export default function StoryViewer({ stories: initial, author, onClose, onEnd, onStoryDeleted }) {
   const auth = useAuth();
   const myId = auth?.user?.id;
   const [stories, setStories] = useState(initial);
@@ -125,6 +125,7 @@ export default function StoryViewer({ stories: initial, author, onClose, onEnd }
     if (!window.confirm('Delete this story? This cannot be undone.')) return;
     try {
       await deleteStory(story);
+      onStoryDeleted?.(story.id);
       const rest = stories.filter((s) => s.id !== story.id);
       if (!rest.length) return onEnd();
       setStories(rest); setIdx((i) => Math.min(i, rest.length - 1)); setProgress(0);

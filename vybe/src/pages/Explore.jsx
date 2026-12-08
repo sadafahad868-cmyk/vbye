@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import PersonRow from '../components/PersonRow';
+import { Icon } from '../components/Icons';
 
 const INTERESTS = ['music', 'design', 'gaming', 'travel', 'fitness', 'coding', 'art', 'food', 'fashion', 'photography', 'dance', 'movies'];
 const PAGE = 15;
@@ -37,8 +38,13 @@ export default function Explore() {
   const heading = searching ? 'Results' : interest ? `#${interest} creators` : 'Trending creators';
   return (
     <div className="page">
-      <h1>Explore</h1>
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by username" aria-label="Search" autoCapitalize="none" />
+      <h1>Explore your world.</h1>
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search people, vibes, topics…" aria-label="Search" autoCapitalize="none" />
+      <Link to="/reels" className="feature-card">
+        <Icon name="reels" size={26} />
+        <span><b>Reels</b><small className="muted">Short videos from the community</small></span>
+        <Icon name="chevron" size={18} />
+      </Link>
       {term.startsWith('#') && term.length > 1 && <Link className="btn ghost" to={`/tag/${term.slice(1).toLowerCase()}`}>Open reels tagged {term.toLowerCase()}</Link>}
       <div className="chips left">
         {INTERESTS.map((i) => <button key={i} className={'chip' + (interest === i ? ' on' : '')} onClick={() => setInterest(interest === i ? null : i)}>{i}</button>)}

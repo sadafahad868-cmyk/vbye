@@ -28,6 +28,10 @@ import Store from './pages/Store';
 import Admin from './pages/Admin';
 import StoryPage from './pages/StoryPage';
 import StoryComposer from './pages/StoryComposer';
+import StoryArchive from './pages/StoryArchive';
+import SnapInbox from './pages/SnapInbox';
+import SnapCamera from './pages/SnapCamera';
+import Streaks from './pages/Streaks';
 
 function Setup() {
   return (
@@ -59,9 +63,13 @@ export default function App() {
         <Route path="/explore" element={P(<Explore />)} />
         <Route path="/reels" element={P(<ReelsFeed />)} />
         <Route path="/reels/new" element={P(<ReelUpload />)} />
+        <Route path="/stories/archive" element={P(<StoryArchive />)} />
         <Route path="/stories/new" element={P(<StoryComposer />)} />
         <Route path="/stories/:userId" element={P(<StoryPage />)} />
         <Route path="/highlights/:highlightId" element={P(<StoryPage />)} />
+        <Route path="/snaps" element={P(<SnapInbox />)} />
+        <Route path="/snaps/camera" element={P(<SnapCamera />)} />
+        <Route path="/streaks" element={P(<Streaks />)} />
         <Route path="/chats" element={P(<ChatList />)} />
         <Route path="/chats/new" element={P(<NewChat />)} />
         <Route path="/chats/:id" element={P(<ChatRoom />)} />

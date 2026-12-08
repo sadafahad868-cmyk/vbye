@@ -154,7 +154,7 @@ export default function StoryComposer() {
       {busy && <div className="progress" role="progressbar" aria-valuenow={Math.round(pct * 100)}><i style={{ width: `${Math.max(5, pct * 100)}%` }} /><span>{step} {pct > 0 && pct < 1 ? `${Math.round(pct * 100)}%` : ''}</span></div>}
       {err && <p className="error" role="alert">{err}</p>}
       <button className="btn" onClick={publish} disabled={busy}>{busy ? 'Please wait…' : err ? 'Retry' : 'Share story'}</button>
-      <p className="muted small">Stories disappear after 24 hours and stay in your private archive. Music, stickers and drawing arrive with the story editor.</p>
+      <p className="muted small">Stories disappear after 24 hours. Add a story to a Highlight to keep it on your profile.</p>
     </div>
   );
 }

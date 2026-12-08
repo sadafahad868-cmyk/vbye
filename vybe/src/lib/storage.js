@@ -10,8 +10,20 @@ export async function signMany(bucket, paths, seconds = 3600) {
 }
 // Deletes every file the person uploaded (used before account deletion).
 export async function removeMyFiles(uid) {
-  for (const bucket of ['avatars', 'post-images', 'reels']) {
-    const { data } = await supabase.storage.from(bucket).list(uid, { limit: 1000 });
-    if (data?.length) await supabase.storage.from(bucket).remove(data.map((f) => `${uid}/${f.name}`));
+  for (const bucket of ['avatars', 'post-images', 'reels', 'stories', 'snaps']) {
+    const files = [];
+    let offset = 0;
+    while (true) {
+      const { data, error } = await supabase.storage.from(bucket).list(uid, { limit: 1000, offset });
+      if (error) throw error;
+      if (!data?.length) break;
+      files.push(...data.map((file) => `${uid}/${file.name}`));
+      if (data.length < 1000) break;
+      offset += data.length;
+    }
+    for (let i = 0; i < files.length; i += 100) {
+      const { error } = await supabase.storage.from(bucket).remove(files.slice(i, i + 100));
+      if (error) throw error;
+    }
   }
 }

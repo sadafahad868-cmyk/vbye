@@ -1,16 +1,22 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { timeAgo } from '../lib/time';
 import Avatar from '../components/Avatar';
+import StreakList, { StreakBadge, useSnapFriends } from '../components/StreakList';
 
 const nameOf = (c) => (c.is_group ? c.title : c.display_name) || 'Chat';
+const FILTERS = [['all', 'All'], ['unread', 'Unread'], ['streaks', 'Streaks'], ['groups', 'Groups']];
 
 export default function ChatList() {
   const { user } = useAuth();
   const [rows, setRows] = useState(null);
   const [err, setErr] = useState('');
+  const [filter, setFilter] = useState('all');
+  const [q, setQ] = useState('');
+  const friends = useSnapFriends();
+  const byUser = useMemo(() => Object.fromEntries((friends.rows || []).map((f) => [f.user_id, f])), [friends.rows]);
 
   const load = useCallback(async () => {
     const { data, error } = await supabase.rpc('chat_list');
@@ -33,43 +39,77 @@ export default function ChatList() {
   }
   const invites = rows?.filter((r) => r.status === 'invited') || [];
   const reqs = rows?.filter((r) => r.status === 'request') || [];
-  const chats = rows?.filter((r) => r.status === 'active') || [];
+  const term = q.trim().toLowerCase();
+  const chats = (rows?.filter((r) => r.status === 'active') || []).filter((c) => {
+    if (term && !nameOf(c).toLowerCase().includes(term)) return false;
+    if (filter === 'unread') return c.unread > 0 || byUser[c.other_id]?.unopened > 0;
+    if (filter === 'groups') return c.is_group;
+    return true;
+  });
 
   return (
     <div className="page">
-      <div className="row"><h1 className="grow">Chats</h1><Link className="btn small-btn" to="/chats/new">New chat</Link></div>
+      <div className="row"><h1 className="grow">Your conversations</h1><Link className="icon-btn" to="/chats/new" aria-label="New chat"><Icon2 /></Link></div>
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search chats" aria-label="Search chats" />
+      <div className="filter-tabs" role="tablist">
+        {FILTERS.map(([id, label]) => (
+          <button key={id} role="tab" aria-selected={filter === id} className={filter === id ? 'on' : ''} onClick={() => setFilter(id)}>{label}</button>
+        ))}
+      </div>
       {err && <p className="error" role="alert">{err}</p>}
       {rows === null && <div className="skeleton short" />}
-      {invites.length > 0 && <h2>Group invitations</h2>}
-      {invites.map((c) => (
-        <div className="person" key={c.id}>
-          <Avatar profile={{ display_name: c.title }} size={44} />
-          <div className="grow"><div className="nm">{c.title}</div><div className="muted small">Invited you to a group</div></div>
-          <button className="btn small-btn" onClick={() => respond(c.id, true)}>Join</button>
-          <button className="btn ghost small-btn" onClick={() => respond(c.id, false)}>Decline</button>
-        </div>
-      ))}
-      {reqs.length > 0 && <h2>Message requests</h2>}
-      {reqs.map((c) => (
-        <div className="person" key={c.id}>
-          <Avatar profile={c} size={44} />
-          <div className="grow"><div className="nm">{nameOf(c)}</div><div className="muted small clamp">{c.last_message_preview}</div></div>
-          <button className="btn small-btn" onClick={() => respond(c.id, true)}>Accept</button>
-          <button className="btn ghost small-btn" onClick={() => respond(c.id, false)}>Delete</button>
-        </div>
-      ))}
-      {rows && <h2>Messages</h2>}
-      {rows && chats.length === 0 && <div className="empty"><h2>No chats yet</h2><p className="muted">Start one with a friend or create a group.</p></div>}
-      {chats.map((c) => (
-        <Link className="person" key={c.id} to={`/chats/${c.id}`}>
-          <Avatar profile={c.is_group ? { display_name: c.title } : c} size={46} />
-          <div className="grow">
-            <div className="nm">{nameOf(c)}{c.is_group && <span className="pill tiny">Group</span>}</div>
-            <div className="muted small clamp">{c.last_message_preview || 'Say hi'}</div>
-          </div>
-          <div className="right"><div className="muted small">{timeAgo(c.last_message_at)}</div>{c.unread > 0 && <div className="badge">{c.unread}</div>}</div>
-        </Link>
-      ))}
+      {filter === 'streaks' ? (
+        <><StreakList friends={friends.rows} /><Link to="/streaks" className="btn light">View all Streaks</Link></>
+      ) : (
+        <>
+          {filter === 'all' && invites.length > 0 && <h2>Group invitations</h2>}
+          {filter === 'all' && invites.map((c) => (
+            <div className="person" key={c.id}>
+              <Avatar profile={{ display_name: c.title }} size={44} />
+              <div className="grow"><div className="nm">{c.title}</div><div className="muted small">Invited you to a group</div></div>
+              <button className="btn small-btn" onClick={() => respond(c.id, true)}>Join</button>
+              <button className="btn ghost small-btn" onClick={() => respond(c.id, false)}>Decline</button>
+            </div>
+          ))}
+          {filter === 'all' && reqs.length > 0 && <h2>Message requests</h2>}
+          {filter === 'all' && reqs.map((c) => (
+            <div className="person" key={c.id}>
+              <Avatar profile={c} size={44} />
+              <div className="grow"><div className="nm">{nameOf(c)}</div><div className="muted small clamp">{c.last_message_preview}</div></div>
+              <button className="btn small-btn" onClick={() => respond(c.id, true)}>Accept</button>
+              <button className="btn ghost small-btn" onClick={() => respond(c.id, false)}>Delete</button>
+            </div>
+          ))}
+          {rows && chats.length === 0 && (
+            <div className="empty"><h2>{filter === 'all' && !term ? 'No chats yet' : 'Nothing here'}</h2>
+              <p className="muted">{filter === 'unread' ? 'You are all caught up.' : filter === 'groups' ? 'No group chats yet.' : 'Start one with a friend or create a group.'}</p></div>
+          )}
+          {chats.map((c) => {
+            const f = c.is_group ? null : byUser[c.other_id];
+            return (
+              <div className={'person chat-row' + (f?.unopened ? ' has-snap' : '')} key={c.id}>
+                <Link className="chat-main" to={`/chats/${c.id}`}>
+                  <Avatar profile={c.is_group ? { display_name: c.title } : c} size={46} />
+                  <span className="grow">
+                    <span className="nm">{nameOf(c)}{c.is_group && <span className="pill tiny">Group</span>}</span>
+                    <span className="muted small clamp block">{c.last_message_preview || 'Say hi'}</span>
+                  </span>
+                </Link>
+                <div className="right">
+                  <div className="muted small">{timeAgo(c.last_message_at)}</div>
+                  <div className="row tags">
+                    {f?.streak > 0 && <StreakBadge f={f} />}
+                    {f?.unopened > 0 && <Link to="/snaps" className="badge new" aria-label="Open new Snap">New Snap</Link>}
+                    {c.unread > 0 && <span className="badge">{c.unread}</span>}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </>
+      )}
     </div>
   );
 }
+
+function Icon2() { return <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z" /></svg>; }

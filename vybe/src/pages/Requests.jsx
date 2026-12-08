@@ -29,7 +29,7 @@ export default function Requests() {
   return (
     <div className="page">
       <h1>Follow requests</h1>
-      <p className="muted small">People ask to follow you when your profile is private. Notifications for new requests arrive in Phase 6.</p>
+      <p className="muted small">People ask to follow you when your profile is private. New requests also appear in Notifications.</p>
       {err && <p className="error" role="alert">{err}</p>}
       {rows === null && <div className="skeleton short" />}
       {rows?.length === 0 && <div className="empty"><h2>No pending requests</h2></div>}

@@ -8,6 +8,7 @@ import { APP_NAME } from '../config';
 import Avatar from './Avatar';
 import Comments from './Comments';
 import ReportForm from './ReportForm';
+import { Icon } from './Icons';
 
 export default function PostCard({ post, onChange, onDelete }) {
   const { user } = useAuth();
@@ -51,12 +52,16 @@ export default function PostCard({ post, onChange, onDelete }) {
       {post.body && <p className="post-body">{post.body}</p>}
       {post.image_url && <img className="post-img" src={post.image_url} alt="" loading="lazy" decoding="async" />}
       <div className="acts">
-        <button className={post.liked ? 'on' : ''} onClick={() => toggle('liked', 'post_likes', 'like_count')} aria-pressed={post.liked}>{post.liked ? '♥' : '♡'} {post.like_count}</button>
-        <button onClick={() => setOpen(!open)} aria-expanded={open}>Comment {post.comment_count}</button>
-        <button onClick={share}>Share</button>
-        <button className={post.saved ? 'on' : ''} onClick={() => toggle('saved', 'post_saves')} aria-pressed={post.saved}>{post.saved ? 'Saved' : 'Save'}</button>
-        {mine && <button onClick={remove}>Delete</button>}
-        {user && !mine && <button onClick={() => setReporting(!reporting)}>Report</button>}
+        <button className={post.liked ? 'on' : ''} onClick={() => toggle('liked', 'post_likes', 'like_count')} aria-pressed={post.liked} aria-label="Like">
+          <Icon name="heart" size={20} fill={post.liked ? 'currentColor' : 'none'} /> {post.like_count}
+        </button>
+        <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Comments"><Icon name="chats" size={20} /> {post.comment_count}</button>
+        <button onClick={share} aria-label="Share"><Icon name="share" size={20} /></button>
+        <button className={'push-right' + (post.saved ? ' on' : '')} onClick={() => toggle('saved', 'post_saves')} aria-pressed={post.saved} aria-label={post.saved ? 'Unsave' : 'Save'}>
+          <Icon name="bookmark" size={20} fill={post.saved ? 'currentColor' : 'none'} />
+        </button>
+        {mine && <button onClick={remove} aria-label="Delete post"><Icon name="trash" size={20} /></button>}
+        {user && !mine && <button onClick={() => setReporting(!reporting)} aria-label="Report post"><Icon name="flag" size={20} /></button>}
       </div>
       {note && <p className="muted small" role="status">{note}</p>}
       {reporting && <ReportForm type="post" targetId={post.id} onDone={() => setReporting(false)} />}

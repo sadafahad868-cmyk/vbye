@@ -10,6 +10,8 @@ import PostList from '../components/PostList';
 import ReportForm from '../components/ReportForm';
 import ThemedCard from '../components/ThemedCard';
 import { Splash } from '../components/Guards';
+import { Icon } from '../components/Icons';
+import { fetchHighlights, storyError } from '../lib/stories';
 
 export function MyProfileRedirect() {
   const { profile, loading } = useAuth();
@@ -28,6 +30,54 @@ function ReelGrid({ author, mine }) {
   if (rows === null) return <div className="skeleton short" />;
   if (!rows.length) return <div className="empty"><h2>No reels yet</h2>{mine && <Link className="btn" to="/reels/new">Upload a reel</Link>}</div>;
   return <div className="grid">{rows.map((r) => <Link key={r.id} to={`/reel/${r.id}`} className="tile" style={thumbs[r.thumb_path] ? { backgroundImage: `url(${thumbs[r.thumb_path]})` } : undefined} aria-label={r.caption || 'Reel'} />)}</div>;
+}
+
+function ProfileHighlights({ userId, enabled }) {
+  const [rows, setRows] = useState([]);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    if (!enabled) { setRows([]); setErr(''); return undefined; }
+    let off = false;
+    fetchHighlights(userId)
+      .then((items) => { if (!off) setRows(items); })
+      .catch((e) => { if (!off) setErr(storyError(e)); });
+    return () => { off = true; };
+  }, [userId, enabled]);
+
+  if (!enabled) return null;
+  if (err) return <p className="error small" role="alert">{err}</p>;
+  if (!rows.length) return null;
+  return (
+    <section className="profile-highlights">
+      <h2>Highlights</h2>
+      <div className="profile-highlights-list">
+        {rows.map((h) => (
+          <Link key={h.id} to={`/highlights/${h.id}`} className="profile-highlight">
+            <span className="profile-highlight-cover" style={h.cover_url ? { backgroundImage: `url(${h.cover_url})` } : undefined} aria-hidden="true">
+              {!h.cover_url && <Icon name="sparkles" size={24} />}
+            </span>
+            <span className="profile-highlight-title">{h.title}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// Shortcuts that only exist on your own profile. Every tile opens a working screen.
+function MyShortcuts() {
+  return (
+    <>
+      <div className="tiles">
+        <Link to="/streaks" className="tile-card"><Icon name="flame" size={22} /><b>Streaks</b><small className="muted">Your friendship activity</small></Link>
+        <Link to="/saved" className="tile-card"><Icon name="bookmark" size={22} /><b>Saved</b><small className="muted">Posts you kept</small></Link>
+        <Link to="/stories/new" className="tile-card"><Icon name="camera" size={22} /><b>New story</b><small className="muted">Share a moment</small></Link>
+        <Link to="/stories/archive" className="tile-card"><Icon name="sparkles" size={22} /><b>Story archive</b><small className="muted">Your expired stories</small></Link>
+        <Link to="/studio" className="tile-card"><Icon name="sparkles" size={22} /><b>Theme Studio</b><small className="muted">Style your profile</small></Link>
+      </div>
+      <Link className="btn ghost wide" to="/settings"><Icon name="sliders" size={18} /> Settings and privacy</Link>
+    </>
+  );
 }
 
 export default function Profile() {
@@ -91,13 +141,15 @@ export default function Profile() {
         </div>
       </ThemedCard>
       <div className="row-btns">
-        {mine && <Link className="btn ghost" to="/profile/edit">Edit profile</Link>}
+        {mine && <Link className="btn light" to="/profile/edit">Edit profile</Link>}
         {!mine && stats && !stats.blocked_by_me && <FollowButton targetId={p.id} status={stats.follow_status} onChange={() => loadStats(p.id)} />}
         {!mine && user && stats && !stats.blocked_by_me && <button className="btn ghost" onClick={message}>Message</button>}
         {!mine && stats?.blocked_by_me && <button className="btn ghost" onClick={unblock}>Unblock</button>}
         {!mine && !user && <Link className="btn" to="/login">Log in to follow</Link>}
         <button className="btn ghost" onClick={share}>{copied ? 'Link copied' : 'Share profile'}</button>
       </div>
+      {mine && <MyShortcuts />}
+      <ProfileHighlights userId={p.id} enabled={Boolean(user)} />
       {user && !mine && !stats?.blocked_by_me && (
         <div className="muted small"><button className="link-btn" onClick={block}>Block</button> · <button className="link-btn" onClick={() => setReporting(!reporting)}>Report</button></div>
       )}
