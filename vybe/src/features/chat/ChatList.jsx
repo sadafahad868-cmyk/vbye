@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
-import { useAuth } from '../features/auth/AuthContext';
-import { timeAgo } from '../lib/time';
-import Avatar from '../components/Avatar';
-import StreakList, { StreakBadge, useSnapFriends } from '../components/StreakList';
+import { supabase } from '../../lib/supabase';
+import { useAuth } from '../auth/AuthContext';
+import { timeAgo } from '../../lib/time';
+import Avatar from '../../components/Avatar';
+import StreakList, { StreakBadge, useSnapFriends } from '../../components/StreakList';
 
 const nameOf = (c) => (c.is_group ? c.title : c.display_name) || 'Chat';
 const FILTERS = [['all', 'All'], ['unread', 'Unread'], ['streaks', 'Streaks'], ['groups', 'Groups']];

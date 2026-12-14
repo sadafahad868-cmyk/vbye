@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
-import { useAuth } from '../features/auth/AuthContext';
-import { timeAgo } from '../lib/time';
-import Avatar from '../components/Avatar';
+import { supabase } from '../../lib/supabase';
+import { useAuth } from '../auth/AuthContext';
+import { timeAgo } from '../../lib/time';
+import Avatar from '../../components/Avatar';
 
 const PAGE = 30;
 const WORDS = {
