@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
-import { useAuth } from '../features/auth/AuthContext';
-import { CARDS, FONTS, PALETTE, resolveTheme } from '../lib/theme';
-import ThemedCard from '../components/ThemedCard';
+import { supabase } from '../../lib/supabase';
+import { useAuth } from '../auth/AuthContext';
+import { CARDS, FONTS, PALETTE, resolveTheme } from './theme';
+import ThemedCard from './ThemedCard';
 
 const FONT_LABEL = { serif: 'Elegant', sans: 'Clean', mono: 'Mono', rounded: 'Friendly' };
 

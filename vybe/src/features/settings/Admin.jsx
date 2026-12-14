@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
-import { timeAgo } from '../lib/time';
+import { supabase } from '../../lib/supabase';
+import { timeAgo } from '../../lib/time';
 
 export default function Admin() {
   const [ok, setOk] = useState(null);

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
-import { APP_NAME } from '../config';
+import { supabase } from '../../lib/supabase';
+import { APP_NAME } from '../../config';
 
 const PAYMENTS_ON = import.meta.env.VITE_PAYMENTS_ENABLED === 'true';
 

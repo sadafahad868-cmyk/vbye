@@ -1,5 +1,5 @@
-import Avatar from './Avatar';
-import { heroStyle } from '../lib/theme';
+import Avatar from '../../components/Avatar';
+import { heroStyle } from './theme';
 
 // The themed top part of a profile. Used on profiles and in the Theme Studio preview.
 export default function ThemedCard({ resolved, profile, children }) {
