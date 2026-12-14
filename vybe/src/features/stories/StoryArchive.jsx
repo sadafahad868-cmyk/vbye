@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import StoryViewer from '../components/StoryViewer';
-import { useAuth } from '../features/auth/AuthContext';
-import { fetchArchive, storyError } from '../lib/stories';
-import '../stories.css';
+import StoryViewer from './StoryViewer';
+import { useAuth } from '../auth/AuthContext';
+import { fetchArchive, storyError } from './stories';
+import './stories.css';
 
 export default function StoryArchive() {
   const { profile } = useAuth();

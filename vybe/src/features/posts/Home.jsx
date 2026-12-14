@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Composer from './Composer';
 import PostList from './PostList';
-import StoryTray from '../../components/StoryTray';
+import StoryTray from '../stories/StoryTray';
 import SnapsButton from '../../components/SnapsButton';
 import StreakCircle from '../../components/StreakCircle';
 

@@ -5,7 +5,7 @@ import { useAuth } from '../features/auth/AuthContext';
 import { friendlyAuthError, validatePassword } from '../lib/validate';
 import { removeMyFiles } from '../lib/storage';
 import Avatar from '../components/Avatar';
-import { addCloseFriend, hideStoriesFrom, listCloseFriends, listHiddenFrom, removeCloseFriend, storyError, unhideStoriesFrom } from '../lib/stories';
+import { addCloseFriend, hideStoriesFrom, listCloseFriends, listHiddenFrom, removeCloseFriend, storyError, unhideStoriesFrom } from '../features/stories/stories';
 import { logError } from '../lib/logError';
 
 const NOTIFS = [['follows', 'New followers'], ['requests', 'Friend and follow requests'], ['likes', 'Likes'], ['comments', 'Comments'], ['messages', 'Messages and message requests'], ['groups', 'Group invitations']];

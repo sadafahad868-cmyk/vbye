@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
-import StoryViewer from '../components/StoryViewer';
-import { fetchHighlightStories, fetchTray, fetchUserStories, storyError } from '../lib/stories';
-import '../stories.css';
+import { supabase } from '../../lib/supabase';
+import StoryViewer from './StoryViewer';
+import { fetchHighlightStories, fetchTray, fetchUserStories, storyError } from './stories';
+import './stories.css';
 
 // /stories/:userId  = someone's active stories.   /highlights/:highlightId = a highlight.
 export default function StoryPage() {

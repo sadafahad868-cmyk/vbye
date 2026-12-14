@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Avatar from './Avatar';
-import { useAuth } from '../features/auth/AuthContext';
-import { fetchTray, storyError } from '../lib/stories';
-import '../stories.css';
+import Avatar from '../../components/Avatar';
+import { useAuth } from '../auth/AuthContext';
+import { fetchTray, storyError } from './stories';
+import './stories.css';
 
 // Horizontal row above the feed: "Your story" first, then people with active stories.
 // Gradient ring = unseen, muted ring = seen, green ring = close-friends story.

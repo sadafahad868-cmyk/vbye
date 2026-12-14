@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { resizeImage } from '../lib/image';
+import { resizeImage } from '../../lib/image';
 import {
   createStory, uploadStoryFile, removeStoryFiles, storyError,
   IMAGE_TYPES, VIDEO_TYPES, MAX_FILE_BYTES, MAX_VIDEO_SECONDS,
-} from '../lib/stories';
-import '../stories.css';
+} from './stories';
+import './stories.css';
 
 const BACKGROUNDS = ['#722F37', '#722F37,#C98289', '#211719,#722F37', '#302426,#C98289', '#C98289,#FFF1DC'];
 const css = (b) => { const c = b.split(','); return c.length > 1 ? `linear-gradient(160deg, ${c[0]}, ${c[1]})` : c[0]; };

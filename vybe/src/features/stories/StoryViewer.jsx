@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Avatar from './Avatar';
-import { useAuth } from '../features/auth/AuthContext';
-import { logError } from '../lib/logError';
+import Avatar from '../../components/Avatar';
+import { useAuth } from '../auth/AuthContext';
+import { logError } from '../../lib/logError';
 import {
   markStoryViewed, reactToStory, replyToStory, fetchViewers, deleteStory,
   fetchHighlights, createHighlight, addToHighlight, storyError,
-} from '../lib/stories';
+} from './stories';
 
 const REACTIONS = ['❤️', '🔥', '😂', '😮', '😢', '👏'];
 const bgCss = (b) => { const c = (b || '#722F37').split(','); return c.length > 1 ? `linear-gradient(160deg, ${c[0]}, ${c[1]})` : c[0]; };

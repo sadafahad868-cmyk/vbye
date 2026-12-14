@@ -11,7 +11,7 @@ import ReportForm from '../components/ReportForm';
 import ThemedCard from '../components/ThemedCard';
 import { Splash } from '../features/auth/Guards';
 import { Icon } from '../components/Icons';
-import { fetchHighlights, storyError } from '../lib/stories';
+import { fetchHighlights, storyError } from '../features/stories/stories';
 
 export function MyProfileRedirect() {
   const { profile, loading } = useAuth();
