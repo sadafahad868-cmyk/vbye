@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
-import { friendlyChatError } from '../../lib/validate';
-import Avatar from '../../components/Avatar';
+import { supabase } from '../../shared/lib/supabase';
+import { friendlyChatError } from '../../shared/lib/validate';
+import Avatar from '../../shared/components/Avatar';
 
 export default function NewChat() {
   const nav = useNavigate();

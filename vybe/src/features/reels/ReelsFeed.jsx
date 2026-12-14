@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../../shared/lib/supabase';
 import { useAuth } from '../auth/AuthContext';
-import { friendlyError } from '../../lib/validate';
-import { signMany } from '../../lib/storage';
-import Avatar from '../../components/Avatar';
+import { friendlyError } from '../../shared/lib/validate';
+import { signMany } from '../../shared/lib/storage';
+import Avatar from '../../shared/components/Avatar';
 import Comments from '../posts/Comments';
 import FollowButton from '../profile/FollowButton';
-import ReportForm from '../../components/ReportForm';
+import ReportForm from '../../shared/components/ReportForm';
 
 const PAGE = 6;
 

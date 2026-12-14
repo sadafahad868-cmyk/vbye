@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../../shared/lib/supabase';
 import { useAuth } from '../auth/AuthContext';
 
 // 1:1 audio/video calls: WebRTC for media, call_signals rows + Realtime for setup.

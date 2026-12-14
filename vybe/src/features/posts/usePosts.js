@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { supabase } from '../../lib/supabase';
-import { logError } from '../../lib/logError';
+import { supabase } from '../../shared/lib/supabase';
+import { logError } from '../../shared/lib/logError';
 
 const PAGE = 10;
 

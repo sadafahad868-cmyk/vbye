@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../../shared/lib/supabase';
 import { useAuth } from '../auth/AuthContext';
-import { friendlyAuthError, validatePassword } from '../../lib/validate';
-import { removeMyFiles } from '../../lib/storage';
-import Avatar from '../../components/Avatar';
+import { friendlyAuthError, validatePassword } from '../../shared/lib/validate';
+import { removeMyFiles } from '../../shared/lib/storage';
+import Avatar from '../../shared/components/Avatar';
 import { addCloseFriend, hideStoriesFrom, listCloseFriends, listHiddenFrom, removeCloseFriend, storyError, unhideStoriesFrom } from '../stories/stories';
-import { logError } from '../../lib/logError';
+import { logError } from '../../shared/lib/logError';
 
 const NOTIFS = [['follows', 'New followers'], ['requests', 'Friend and follow requests'], ['likes', 'Likes'], ['comments', 'Comments'], ['messages', 'Messages and message requests'], ['groups', 'Group invitations']];
 

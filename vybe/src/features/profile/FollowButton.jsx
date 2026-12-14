@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../../shared/lib/supabase';
 import { useAuth } from '../auth/AuthContext';
-import { friendlyError } from '../../lib/validate';
+import { friendlyError } from '../../shared/lib/validate';
 
 const LABEL = { none: 'Follow', pending: 'Requested', accepted: 'Following' };
 

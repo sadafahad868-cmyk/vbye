@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
-import { supabaseReady } from './lib/supabase';
+import { supabaseReady } from './shared/lib/supabase';
 import { Protected, PublicOnly } from './features/auth/Guards';
-import Shell from './components/Shell';
+import Shell from './shared/components/Shell';
 import Login from './features/auth/Login';
 import Signup from './features/auth/Signup';
 import ForgotPassword from './features/auth/ForgotPassword';

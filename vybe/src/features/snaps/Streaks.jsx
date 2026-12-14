@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import Avatar from '../../components/Avatar';
-import { Icon } from '../../components/Icons';
+import Avatar from '../../shared/components/Avatar';
+import { Icon } from '../../shared/components/Icons';
 import { StreakBadge, streakStatus, useSnapFriends } from './StreakList';
 
 const sent = (v) => (v ? 'Sent today' : 'Not yet today');

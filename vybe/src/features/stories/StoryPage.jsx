@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../../shared/lib/supabase';
 import StoryViewer from './StoryViewer';
 import { fetchHighlightStories, fetchTray, fetchUserStories, storyError } from './stories';
 import './stories.css';

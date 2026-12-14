@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import Avatar from '../../components/Avatar';
+import Avatar from '../../shared/components/Avatar';
 import { filterCss, openSnap, snapError } from './snaps';
 import './snaps.css';
 

@@ -1,7 +1,7 @@
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { useAuth } from '../features/auth/AuthContext';
-import { useUnread } from '../features/chat/useUnread';
-import { APP_NAME } from '../config';
+import { useAuth } from '../../features/auth/AuthContext';
+import { useUnread } from '../../features/chat/useUnread';
+import { APP_NAME } from '../../config';
 import { Icon } from './Icons';
 
 // Five tabs, always in this order. Snap opens the camera first; Reels now lives inside Explore.

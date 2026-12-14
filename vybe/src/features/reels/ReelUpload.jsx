@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../../shared/lib/supabase';
 import { useAuth } from '../auth/AuthContext';
-import { friendlyError } from '../../lib/validate';
+import { friendlyError } from '../../shared/lib/validate';
 import { extractHashtags, probeVideo } from './video';
 
 const TYPES = ['video/mp4', 'video/webm', 'video/quicktime'];

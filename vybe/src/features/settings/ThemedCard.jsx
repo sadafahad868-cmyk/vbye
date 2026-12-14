@@ -1,4 +1,4 @@
-import Avatar from '../../components/Avatar';
+import Avatar from '../../shared/components/Avatar';
 import { heroStyle } from './theme';
 
 // The themed top part of a profile. Used on profiles and in the Theme Studio preview.

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Icon } from '../../components/Icons';
+import { Icon } from '../../shared/components/Icons';
 import StreakList from './StreakList';
 
 export default function StreakCircle() {

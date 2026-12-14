@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../../shared/lib/supabase';
 import { useAuth } from '../auth/AuthContext';
-import { friendlyChatError, friendlyError } from '../../lib/validate';
-import { signMany } from '../../lib/storage';
+import { friendlyChatError, friendlyError } from '../../shared/lib/validate';
+import { signMany } from '../../shared/lib/storage';
 import { resolveTheme } from '../settings/theme';
 import FollowButton from './FollowButton';
 import PostList from '../posts/PostList';
-import ReportForm from '../../components/ReportForm';
+import ReportForm from '../../shared/components/ReportForm';
 import ThemedCard from '../settings/ThemedCard';
 import { Splash } from '../auth/Guards';
-import { Icon } from '../../components/Icons';
+import { Icon } from '../../shared/components/Icons';
 import { fetchHighlights, storyError } from '../stories/stories';
 
 export function MyProfileRedirect() {

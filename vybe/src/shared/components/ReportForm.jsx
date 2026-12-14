@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { supabase } from '../lib/supabase';
-import { useAuth } from '../features/auth/AuthContext';
+import { useAuth } from '../../features/auth/AuthContext';
 import { friendlyError } from '../lib/validate';
 
 const REASONS = [['spam', 'Spam'], ['harassment', 'Harassment or bullying'], ['inappropriate', 'Inappropriate content'], ['impersonation', 'Impersonation'], ['self_harm', 'Self-harm or danger'], ['other', 'Something else']];

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../../shared/lib/supabase';
 import { useAuth } from '../auth/AuthContext';
-import { timeAgo } from '../../lib/time';
-import Avatar from '../../components/Avatar';
+import { timeAgo } from '../../shared/lib/time';
+import Avatar from '../../shared/components/Avatar';
 import StreakList, { StreakBadge, useSnapFriends } from '../snaps/StreakList';
 
 const nameOf = (c) => (c.is_group ? c.title : c.display_name) || 'Chat';

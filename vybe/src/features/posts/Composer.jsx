@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../../shared/lib/supabase';
 import { useAuth } from '../auth/AuthContext';
-import { friendlyError } from '../../lib/validate';
-import { resizeImage } from '../../lib/image';
-import { logError } from '../../lib/logError';
+import { friendlyError } from '../../shared/lib/validate';
+import { resizeImage } from '../../shared/lib/image';
+import { logError } from '../../shared/lib/logError';
 
 const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 

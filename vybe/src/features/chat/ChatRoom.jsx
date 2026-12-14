@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../../shared/lib/supabase';
 import { useAuth } from '../auth/AuthContext';
-import { friendlyChatError } from '../../lib/validate';
-import { resizeImage } from '../../lib/image';
-import { signMany } from '../../lib/storage';
-import Avatar from '../../components/Avatar';
-import ReportForm from '../../components/ReportForm';
+import { friendlyChatError } from '../../shared/lib/validate';
+import { resizeImage } from '../../shared/lib/image';
+import { signMany } from '../../shared/lib/storage';
+import Avatar from '../../shared/components/Avatar';
+import ReportForm from '../../shared/components/ReportForm';
 
 const EMOJI = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 const COLS = 'id, sender_id, body, image_path, reply_to, created_at, reactions:message_reactions(user_id, emoji)';

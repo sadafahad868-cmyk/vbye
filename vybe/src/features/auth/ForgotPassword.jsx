@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
-import { friendlyAuthError, validateEmail } from '../../lib/validate';
+import { supabase } from '../../shared/lib/supabase';
+import { friendlyAuthError, validateEmail } from '../../shared/lib/validate';
 import AuthLayout from './AuthLayout';
 
 export default function ForgotPassword() {

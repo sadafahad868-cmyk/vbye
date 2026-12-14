@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { resizeImage } from '../../lib/image';
+import { resizeImage } from '../../shared/lib/image';
 import {
   createStory, uploadStoryFile, removeStoryFiles, storyError,
   IMAGE_TYPES, VIDEO_TYPES, MAX_FILE_BYTES, MAX_VIDEO_SECONDS,

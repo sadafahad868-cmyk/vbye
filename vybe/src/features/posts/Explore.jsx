@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
-import PersonRow from '../../components/PersonRow';
-import { Icon } from '../../components/Icons';
+import { supabase } from '../../shared/lib/supabase';
+import PersonRow from '../../shared/components/PersonRow';
+import { Icon } from '../../shared/components/Icons';
 
 const INTERESTS = ['music', 'design', 'gaming', 'travel', 'fitness', 'coding', 'art', 'food', 'fashion', 'photography', 'dance', 'movies'];
 const PAGE = 15;

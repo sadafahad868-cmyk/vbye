@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Avatar from './Avatar';
-import FollowButton from '../features/profile/FollowButton';
+import FollowButton from '../../features/profile/FollowButton';
 
 export default function PersonRow({ p }) {
   const [status, setStatus] = useState(p.follow_status || 'none');

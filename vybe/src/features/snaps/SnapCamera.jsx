@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Avatar from '../../components/Avatar';
-import { resizeImage } from '../../lib/image';
+import Avatar from '../../shared/components/Avatar';
+import { resizeImage } from '../../shared/lib/image';
 import {
   FILTERS, filterCss, fetchSnapFriends, sendSnap, uploadSnapFile, snapError,
   SNAP_IMAGE_TYPES, SNAP_VIDEO_TYPES, SNAP_MAX_BYTES, SNAP_MAX_VIDEO_SECONDS,

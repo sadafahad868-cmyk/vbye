@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
-import Avatar from '../../components/Avatar';
+import { supabase } from '../../shared/lib/supabase';
+import Avatar from '../../shared/components/Avatar';
 
 const PAGE = 30;
 

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Avatar from '../../components/Avatar';
+import Avatar from '../../shared/components/Avatar';
 import { useAuth } from '../auth/AuthContext';
-import { logError } from '../../lib/logError';
+import { logError } from '../../shared/lib/logError';
 import {
   markStoryViewed, reactToStory, replyToStory, fetchViewers, deleteStory,
   fetchHighlights, createHighlight, addToHighlight, storyError,

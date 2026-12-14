@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../../shared/lib/supabase';
 import { useAuth } from '../auth/AuthContext';
 import { CARDS, FONTS, PALETTE, resolveTheme } from './theme';
 import ThemedCard from './ThemedCard';

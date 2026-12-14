@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Avatar from '../../components/Avatar';
+import Avatar from '../../shared/components/Avatar';
 import { useAuth } from '../auth/AuthContext';
 import { fetchTray, storyError } from './stories';
 import './stories.css';

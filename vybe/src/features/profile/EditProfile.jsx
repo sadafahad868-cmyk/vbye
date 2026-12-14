@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../../shared/lib/supabase';
 import { useAuth } from '../auth/AuthContext';
-import Avatar from '../../components/Avatar';
+import Avatar from '../../shared/components/Avatar';
 
 const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 

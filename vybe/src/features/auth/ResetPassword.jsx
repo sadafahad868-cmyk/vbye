@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../../shared/lib/supabase';
 import { useAuth } from './AuthContext';
-import { friendlyAuthError, validatePassword } from '../../lib/validate';
+import { friendlyAuthError, validatePassword } from '../../shared/lib/validate';
 import AuthLayout from './AuthLayout';
 import { Splash } from './Guards';
 

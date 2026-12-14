@@ -3,8 +3,8 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { AuthProvider } from './features/auth/AuthContext.jsx';
 import { isNative, initNative } from './native.js';
-import './styles.css';
-import './theme.css';
+import './shared/styles/styles.css';
+import './shared/styles/theme.css';
 
 try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch { /* ignore */ }
 

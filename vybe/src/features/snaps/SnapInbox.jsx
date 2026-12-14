@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Avatar from '../../components/Avatar';
+import Avatar from '../../shared/components/Avatar';
 import SnapViewer from './SnapViewer';
 import { useAuth } from '../auth/AuthContext';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../../shared/lib/supabase';
 import { fetchSnapFriends, fetchSnapInbox, fetchSnapSent, unsendSnap, snapError } from './snaps';
 import './snaps.css';
 

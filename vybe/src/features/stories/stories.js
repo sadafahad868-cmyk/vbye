@@ -1,8 +1,8 @@
 // Service layer for Stories. Every function maps 1:1 to a database function / table created by the
 // "vybe_stories_backend" migration. Rules (24h expiry, audience, blocks, hidden-from) are enforced in the database, not here.
-import { supabase } from '../../lib/supabase';
-import { signMany } from '../../lib/storage';
-import { logError } from '../../lib/logError';
+import { supabase } from '../../shared/lib/supabase';
+import { signMany } from '../../shared/lib/storage';
+import { logError } from '../../shared/lib/logError';
 
 export const MAX_FILE_BYTES = 50 * 1024 * 1024; // matches the "stories" bucket limit
 export const MAX_VIDEO_SECONDS = 60;            // matches stories.duration_ms <= 60000
