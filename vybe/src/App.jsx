@@ -29,9 +29,9 @@ import Admin from './pages/Admin';
 import StoryPage from './features/stories/StoryPage';
 import StoryComposer from './features/stories/StoryComposer';
 import StoryArchive from './features/stories/StoryArchive';
-import SnapInbox from './pages/SnapInbox';
-import SnapCamera from './pages/SnapCamera';
-import Streaks from './pages/Streaks';
+import SnapInbox from './features/snaps/SnapInbox';
+import SnapCamera from './features/snaps/SnapCamera';
+import Streaks from './features/snaps/Streaks';
 
 function Setup() {
   return (

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Avatar from './Avatar';
-import { Icon } from './Icons';
-import { fetchSnapFriends, snapError } from '../lib/snaps';
+import Avatar from '../../components/Avatar';
+import { Icon } from '../../components/Icons';
+import { fetchSnapFriends, snapError } from './snaps';
 
 // What a streak needs next, in plain words. Both friends must send a photo/video Snap on the same day.
 export function streakStatus(f) {

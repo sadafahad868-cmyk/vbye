@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { fetchSnapInbox, snapError } from '../lib/snaps';
-import '../snaps.css';
+import { fetchSnapInbox, snapError } from './snaps';
+import './snaps.css';
 
 // Small entry point for Home: shows how many unopened snaps are waiting.
 export default function SnapsButton() {

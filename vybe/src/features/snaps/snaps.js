@@ -1,7 +1,7 @@
 // Service layer for Snaps. Maps 1:1 to the "vybe_snaps_and_streaks" migration.
 // Rules (friends only, view-once, streak math) are enforced by the database, not here.
-import { supabase } from './supabase';
-import { logError } from './logError';
+import { supabase } from '../../lib/supabase';
+import { logError } from '../../lib/logError';
 
 export const SNAP_MAX_BYTES = 25 * 1024 * 1024;   // "snaps" bucket limit
 export const SNAP_MAX_VIDEO_SECONDS = 15;

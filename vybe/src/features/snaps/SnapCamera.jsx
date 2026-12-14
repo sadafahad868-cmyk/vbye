@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Avatar from '../components/Avatar';
-import { resizeImage } from '../lib/image';
+import Avatar from '../../components/Avatar';
+import { resizeImage } from '../../lib/image';
 import {
   FILTERS, filterCss, fetchSnapFriends, sendSnap, uploadSnapFile, snapError,
   SNAP_IMAGE_TYPES, SNAP_VIDEO_TYPES, SNAP_MAX_BYTES, SNAP_MAX_VIDEO_SECONDS,
-} from '../lib/snaps';
-import '../snaps.css';
+} from './snaps';
+import './snaps.css';
 
 const friendly = (msg) => Object.assign(new Error(msg), { friendly: true });
 const pickMime = () => ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'].find((m) => window.MediaRecorder?.isTypeSupported?.(m));

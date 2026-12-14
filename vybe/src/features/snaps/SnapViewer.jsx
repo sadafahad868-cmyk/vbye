@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import Avatar from './Avatar';
-import { filterCss, openSnap, snapError } from '../lib/snaps';
-import '../snaps.css';
+import Avatar from '../../components/Avatar';
+import { filterCss, openSnap, snapError } from './snaps';
+import './snaps.css';
 
 // Plays a friend's unopened snaps one after another. Each snap can be seen once.
 export default function SnapViewer({ snaps, sender, onDone }) {
