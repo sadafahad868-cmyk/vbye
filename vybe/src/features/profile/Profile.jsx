@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
-import { useAuth } from '../features/auth/AuthContext';
-import { friendlyChatError, friendlyError } from '../lib/validate';
-import { signMany } from '../lib/storage';
-import { resolveTheme } from '../lib/theme';
-import FollowButton from '../components/FollowButton';
-import PostList from '../features/posts/PostList';
-import ReportForm from '../components/ReportForm';
-import ThemedCard from '../components/ThemedCard';
-import { Splash } from '../features/auth/Guards';
-import { Icon } from '../components/Icons';
-import { fetchHighlights, storyError } from '../features/stories/stories';
+import { supabase } from '../../lib/supabase';
+import { useAuth } from '../auth/AuthContext';
+import { friendlyChatError, friendlyError } from '../../lib/validate';
+import { signMany } from '../../lib/storage';
+import { resolveTheme } from '../../lib/theme';
+import FollowButton from './FollowButton';
+import PostList from '../posts/PostList';
+import ReportForm from '../../components/ReportForm';
+import ThemedCard from '../../components/ThemedCard';
+import { Splash } from '../auth/Guards';
+import { Icon } from '../../components/Icons';
+import { fetchHighlights, storyError } from '../stories/stories';
 
 export function MyProfileRedirect() {
   const { profile, loading } = useAuth();

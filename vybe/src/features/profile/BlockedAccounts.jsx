@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
-import { useAuth } from '../features/auth/AuthContext';
-import Avatar from '../components/Avatar';
+import { supabase } from '../../lib/supabase';
+import { useAuth } from '../auth/AuthContext';
+import Avatar from '../../components/Avatar';
 
 export default function BlockedAccounts() {
   const { user } = useAuth();

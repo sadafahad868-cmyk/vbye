@@ -6,7 +6,7 @@ import { friendlyError } from '../../lib/validate';
 import { signMany } from '../../lib/storage';
 import Avatar from '../../components/Avatar';
 import Comments from '../posts/Comments';
-import FollowButton from '../../components/FollowButton';
+import FollowButton from '../profile/FollowButton';
 import ReportForm from '../../components/ReportForm';
 
 const PAGE = 6;
