@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { supabase } from '../lib/supabase';
-import { useAuth } from '../features/auth/AuthContext';
+import { supabase } from '../../lib/supabase';
+import { useAuth } from '../auth/AuthContext';
 
 // 1:1 audio/video calls: WebRTC for media, call_signals rows + Realtime for setup.
 const ICE = [{ urls: 'stun:stun.l.google.com:19302' }];
