@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
-import { friendlyAuthError, validateEmail } from '../lib/validate';
-import AuthLayout from '../components/AuthLayout';
+import { supabase } from '../../lib/supabase';
+import { friendlyAuthError, validateEmail } from '../../lib/validate';
+import AuthLayout from './AuthLayout';
 
 export default function Login() {
   const [email, setEmail] = useState('');

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../features/auth/AuthContext';
 import { friendlyChatError, friendlyError } from '../lib/validate';
 import { signMany } from '../lib/storage';
 import { resolveTheme } from '../lib/theme';
@@ -9,7 +9,7 @@ import FollowButton from '../components/FollowButton';
 import PostList from '../components/PostList';
 import ReportForm from '../components/ReportForm';
 import ThemedCard from '../components/ThemedCard';
-import { Splash } from '../components/Guards';
+import { Splash } from '../features/auth/Guards';
 import { Icon } from '../components/Icons';
 import { fetchHighlights, storyError } from '../lib/stories';
 

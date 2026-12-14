@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../features/auth/AuthContext';
 import { friendlyAuthError, validatePassword } from '../lib/validate';
 import { removeMyFiles } from '../lib/storage';
 import Avatar from '../components/Avatar';

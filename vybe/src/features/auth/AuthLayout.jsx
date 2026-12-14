@@ -1,4 +1,4 @@
-import { APP_NAME, TAGLINE } from '../config';
+import { APP_NAME, TAGLINE } from '../../config';
 
 export default function AuthLayout({ title, subtitle, children }) {
   return (

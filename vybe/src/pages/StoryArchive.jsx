@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import StoryViewer from '../components/StoryViewer';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../features/auth/AuthContext';
 import { fetchArchive, storyError } from '../lib/stories';
 import '../stories.css';
 

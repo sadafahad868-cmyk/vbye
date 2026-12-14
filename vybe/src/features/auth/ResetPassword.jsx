@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
-import { useAuth } from '../context/AuthContext';
-import { friendlyAuthError, validatePassword } from '../lib/validate';
-import AuthLayout from '../components/AuthLayout';
-import { Splash } from '../components/Guards';
+import { supabase } from '../../lib/supabase';
+import { useAuth } from './AuthContext';
+import { friendlyAuthError, validatePassword } from '../../lib/validate';
+import AuthLayout from './AuthLayout';
+import { Splash } from './Guards';
 
 export default function ResetPassword() {
   const { user, loading } = useAuth();

@@ -1,6 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { APP_NAME } from '../config';
+import { useAuth } from './AuthContext';
+import { APP_NAME } from '../../config';
 
 export function Splash() {
   return <div className="splash"><div className="wordmark">{APP_NAME}</div><div className="pulse" /></div>;
