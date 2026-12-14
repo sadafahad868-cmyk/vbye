@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
-import { useAuth } from '../features/auth/AuthContext';
-import { friendlyError } from '../lib/validate';
-import { signMany } from '../lib/storage';
-import Avatar from '../components/Avatar';
-import Comments from '../features/posts/Comments';
-import FollowButton from '../components/FollowButton';
-import ReportForm from '../components/ReportForm';
+import { supabase } from '../../lib/supabase';
+import { useAuth } from '../auth/AuthContext';
+import { friendlyError } from '../../lib/validate';
+import { signMany } from '../../lib/storage';
+import Avatar from '../../components/Avatar';
+import Comments from '../posts/Comments';
+import FollowButton from '../../components/FollowButton';
+import ReportForm from '../../components/ReportForm';
 
 const PAGE = 6;
 
