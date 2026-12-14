@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom';
-import PostList from '../components/PostList';
+import PostList from './PostList';
 
 export default function PostPage() {
   const { id } = useParams();

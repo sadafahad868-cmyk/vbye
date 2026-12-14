@@ -6,7 +6,7 @@ import { friendlyChatError, friendlyError } from '../lib/validate';
 import { signMany } from '../lib/storage';
 import { resolveTheme } from '../lib/theme';
 import FollowButton from '../components/FollowButton';
-import PostList from '../components/PostList';
+import PostList from '../features/posts/PostList';
 import ReportForm from '../components/ReportForm';
 import ThemedCard from '../components/ThemedCard';
 import { Splash } from '../features/auth/Guards';

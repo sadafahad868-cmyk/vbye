@@ -1,4 +1,4 @@
-import { usePosts } from '../hooks/usePosts';
+import { usePosts } from './usePosts';
 import PostCard from './PostCard';
 
 export default function PostList({ mode, author, post, empty }) {

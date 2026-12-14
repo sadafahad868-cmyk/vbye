@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
-import { useAuth } from '../features/auth/AuthContext';
-import { friendlyError } from '../lib/validate';
-import { timeAgo } from '../lib/time';
-import Avatar from './Avatar';
-import ReportForm from './ReportForm';
+import { supabase } from '../../lib/supabase';
+import { useAuth } from '../auth/AuthContext';
+import { friendlyError } from '../../lib/validate';
+import { timeAgo } from '../../lib/time';
+import Avatar from '../../components/Avatar';
+import ReportForm from '../../components/ReportForm';
 
 const PAGE = 15;
 

@@ -5,7 +5,7 @@ import { useAuth } from '../features/auth/AuthContext';
 import { friendlyError } from '../lib/validate';
 import { signMany } from '../lib/storage';
 import Avatar from '../components/Avatar';
-import Comments from '../components/Comments';
+import Comments from '../features/posts/Comments';
 import FollowButton from '../components/FollowButton';
 import ReportForm from '../components/ReportForm';
 

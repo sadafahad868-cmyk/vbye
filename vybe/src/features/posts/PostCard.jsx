@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
-import { useAuth } from '../features/auth/AuthContext';
-import { friendlyError } from '../lib/validate';
-import { timeAgo } from '../lib/time';
-import { APP_NAME } from '../config';
-import Avatar from './Avatar';
+import { supabase } from '../../lib/supabase';
+import { useAuth } from '../auth/AuthContext';
+import { friendlyError } from '../../lib/validate';
+import { timeAgo } from '../../lib/time';
+import { APP_NAME } from '../../config';
+import Avatar from '../../components/Avatar';
 import Comments from './Comments';
-import ReportForm from './ReportForm';
-import { Icon } from './Icons';
+import ReportForm from '../../components/ReportForm';
+import { Icon } from '../../components/Icons';
 
 export default function PostCard({ post, onChange, onDelete }) {
   const { user } = useAuth();

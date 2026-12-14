@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Composer from '../components/Composer';
-import PostList from '../components/PostList';
-import StoryTray from '../components/StoryTray';
-import SnapsButton from '../components/SnapsButton';
-import StreakCircle from '../components/StreakCircle';
+import Composer from './Composer';
+import PostList from './PostList';
+import StoryTray from '../../components/StoryTray';
+import SnapsButton from '../../components/SnapsButton';
+import StreakCircle from '../../components/StreakCircle';
 
 function FeedEmpty() {
   const [name, setName] = useState('');
