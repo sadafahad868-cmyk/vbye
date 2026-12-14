@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
@@ -18,18 +18,30 @@ export default function ChatList() {
   const friends = useSnapFriends();
   const byUser = useMemo(() => Object.fromEntries((friends.rows || []).map((f) => [f.user_id, f])), [friends.rows]);
 
+  const latest = useRef(0);
+
   const load = useCallback(async () => {
+    const seq = ++latest.current;
     const { data, error } = await supabase.rpc('chat_list');
-    if (error) setErr('Could not load chats.'); else setRows(data);
+    if (seq !== latest.current) return; // a newer request replaced this one; drop the stale counts
+    if (error) return setErr('Could not load chats.');
+    setErr(''); setRows(data);
   }, []);
 
   useEffect(() => {
     load();
     const ch = supabase.channel('chatlist:' + user.id)
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, load)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, load)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'conversation_members', filter: `user_id=eq.${user.id}` }, load)
-      .subscribe();
-    return () => supabase.removeChannel(ch);
+      .subscribe((status) => { if (status === 'SUBSCRIBED') load(); });
+    const onVisible = () => { if (document.visibilityState === 'visible') load(); };
+    window.addEventListener('chat-read', load);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener('chat-read', load);
+      document.removeEventListener('visibilitychange', onVisible);
+      supabase.removeChannel(ch);
+    };
   }, [load, user.id]);
 
   async function respond(id, accept) {

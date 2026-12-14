@@ -1,0 +1,131 @@
+diff --git a/vybe/src/pages/ChatList.jsx b/vybe/src/pages/ChatList.jsx
+index d5c8d04..0e8db65 100644
+--- a/vybe/src/pages/ChatList.jsx
++++ b/vybe/src/pages/ChatList.jsx
+@@ -1,4 +1,4 @@
+-import { useCallback, useEffect, useMemo, useState } from 'react';
++import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+ import { Link } from 'react-router-dom';
+ import { supabase } from '../lib/supabase';
+ import { useAuth } from '../context/AuthContext';
+@@ -18,18 +18,30 @@ export default function ChatList() {
+   const friends = useSnapFriends();
+   const byUser = useMemo(() => Object.fromEntries((friends.rows || []).map((f) => [f.user_id, f])), [friends.rows]);
+ 
++  const latest = useRef(0);
++
+   const load = useCallback(async () => {
++    const seq = ++latest.current;
+     const { data, error } = await supabase.rpc('chat_list');
+-    if (error) setErr('Could not load chats.'); else setRows(data);
++    if (seq !== latest.current) return; // a newer request replaced this one; drop the stale counts
++    if (error) return setErr('Could not load chats.');
++    setErr(''); setRows(data);
+   }, []);
+ 
+   useEffect(() => {
+     load();
+     const ch = supabase.channel('chatlist:' + user.id)
+-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, load)
++      .on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, load)
+       .on('postgres_changes', { event: '*', schema: 'public', table: 'conversation_members', filter: `user_id=eq.${user.id}` }, load)
+-      .subscribe();
+-    return () => supabase.removeChannel(ch);
++      .subscribe((status) => { if (status === 'SUBSCRIBED') load(); });
++    const onVisible = () => { if (document.visibilityState === 'visible') load(); };
++    window.addEventListener('chat-read', load);
++    document.addEventListener('visibilitychange', onVisible);
++    return () => {
++      window.removeEventListener('chat-read', load);
++      document.removeEventListener('visibilitychange', onVisible);
++      supabase.removeChannel(ch);
++    };
+   }, [load, user.id]);
+ 
+   async function respond(id, accept) {
+diff --git a/vybe/src/pages/ChatRoom.jsx b/vybe/src/pages/ChatRoom.jsx
+index b2018c2..d223840 100644
+--- a/vybe/src/pages/ChatRoom.jsx
++++ b/vybe/src/pages/ChatRoom.jsx
+@@ -41,11 +41,36 @@ export default function ChatRoom() {
+   const ids = useRef(new Set());
+   const skipScroll = useRef(false);
+ 
++  // supabase-js only sends a request when it is awaited, so mark_read must be awaited.
++  // Never mark while the app is in the background: the person has not seen the messages.
++  async function markRead() {
++    if (document.visibilityState !== 'visible') return;
++    const { error } = await supabase.rpc('mark_read', { p_cid: id });
++    if (error) return setErr('Could not mark messages as read.');
++    window.dispatchEvent(new Event('chat-read'));
++  }
++
++  // Fetch anything missed while subscribing or in the background, then mark it read.
++  async function catchUp() {
++    if (document.visibilityState !== 'visible') return;
++    const { data, error } = await supabase.from('messages').select(COLS).eq('conversation_id', id).order('created_at', { ascending: false }).limit(PAGE);
++    if (error) return;
++    const fresh = data.filter((r) => !ids.current.has(r.id)).reverse();
++    if (fresh.length) {
++      fresh.forEach((r) => ids.current.add(r.id));
++      const u = await signMany('chat-images', fresh.map((r) => r.image_path));
++      setUrls((o) => ({ ...o, ...u }));
++      skipScroll.current = false;
++      setMsgs((o) => [...o, ...fresh.filter((r) => !o.some((m) => m.id === r.id))].sort((a, b) => a.created_at.localeCompare(b.created_at)));
++    }
++    await markRead();
++  }
++
+   async function loadMsgs(before) {
+     let q = supabase.from('messages').select(COLS).eq('conversation_id', id).order('created_at', { ascending: false }).limit(PAGE);
+     if (before) q = q.lt('created_at', before);
+     const { data, error } = await q;
+-    if (error) return setState('error');
++    if (error) { setState('error'); return false; }
+     const count = data.length;
+     const rows = [...data].reverse();
+     rows.forEach((r) => ids.current.add(r.id));
+@@ -55,6 +80,7 @@ export default function ChatRoom() {
+     setMsgs((o) => (before ? [...rows, ...o] : rows));
+     setMore(count === PAGE);
+     setState('ready');
++    return true;
+   }
+ 
+   useEffect(() => {
+@@ -70,8 +96,7 @@ export default function ChatRoom() {
+       setConv(c); setMembers(m || []);
+       const mine = (m || []).find((x) => x.user_id === user.id);
+       if (!mine || mine.status !== 'active') return setState('pending');
+-      await loadMsgs(null);
+-      supabase.rpc('mark_read', { p_cid: id });
++      if (await loadMsgs(null)) await markRead();
+     })();
+   }, [id, key]); // eslint-disable-line
+ 
+@@ -90,7 +115,7 @@ export default function ChatRoom() {
+         if (r.image_path) { const u = await signMany('chat-images', [r.image_path]); setUrls((o) => ({ ...o, ...u })); }
+         skipScroll.current = false;
+         setMsgs((o) => [...o, { ...r, reactions: [] }]);
+-        if (r.sender_id !== user.id) supabase.rpc('mark_read', { p_cid: id });
++        if (r.sender_id !== user.id) await markRead();
+       })
+       .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'messages' }, ({ old }) => setMsgs((o) => o.filter((m) => m.id !== old.id)))
+       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'message_reactions' }, ({ new: r }) =>
+@@ -101,9 +126,14 @@ export default function ChatRoom() {
+           ? { ...m, reactions: m.reactions.filter((x) => !(x.user_id === old.user_id && x.emoji === old.emoji)) } : m))))
+       .on('broadcast', { event: 'typing' }, ({ payload }) => setTyping((o) => ({ ...o, [payload.uid]: Date.now() + 3000 })))
+       .on('presence', { event: 'sync' }, () => setOnline(Object.keys(ch.presenceState())))
+-      .subscribe(async (status) => { if (status === 'SUBSCRIBED' && profile?.show_online) await ch.track({ at: Date.now() }); });
++      .subscribe(async (status) => {
++        if (status !== 'SUBSCRIBED') return;
++        if (profile?.show_online) await ch.track({ at: Date.now() });
++        await catchUp();
++      });
+     chan.current = ch;
+-    return () => { supabase.removeChannel(ch); chan.current = null; };
++    document.addEventListener('visibilitychange', catchUp);
++    return () => { document.removeEventListener('visibilitychange', catchUp); supabase.removeChannel(ch); chan.current = null; };
+   }, [state, id]); // eslint-disable-line
+ 
+   useEffect(() => {
