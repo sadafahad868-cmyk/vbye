@@ -1,10 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { initPushNotifications } from '../push';
+import { logError } from '../lib/logError';
 
 const Ctx = createContext(null);
 export const useAuth = () => useContext(Ctx);
 
 export function AuthProvider({ children }) {
+  const navigate = useNavigate();
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -28,6 +32,11 @@ export function AuthProvider({ children }) {
     });
     return () => sub.subscription.unsubscribe();
   }, [loadProfile]);
+
+  useEffect(() => {
+    if (!session) return;
+    initPushNotifications(navigate).catch((error) => logError('push_notifications_init', error));
+  }, [session, navigate]);
 
   const value = useMemo(() => ({
     session, user: session?.user ?? null, profile, loading,

@@ -7,6 +7,7 @@ import { removeMyFiles } from '../lib/storage';
 import Avatar from '../components/Avatar';
 import { addCloseFriend, hideStoriesFrom, listCloseFriends, listHiddenFrom, removeCloseFriend, storyError, unhideStoriesFrom } from '../lib/stories';
 import { logError } from '../lib/logError';
+import { unregisterPushToken } from '../push';
 
 const NOTIFS = [['follows', 'New followers'], ['requests', 'Friend and follow requests'], ['likes', 'Likes'], ['comments', 'Comments'], ['messages', 'Messages and message requests'], ['groups', 'Group invitations']];
 
@@ -154,7 +155,11 @@ export default function Settings() {
     if (error) return setPwMsg({ t: friendlyAuthError(error), ok: false });
     setPw(''); setPwMsg({ t: 'Password updated.', ok: true });
   }
-  async function logout() { await supabase.auth.signOut(); nav('/login', { replace: true }); }
+  async function logout() {
+    await unregisterPushToken();
+    await supabase.auth.signOut();
+    nav('/login', { replace: true });
+  }
   async function deleteAccount() {
     setDelErr('');
     try {
@@ -166,7 +171,9 @@ export default function Settings() {
     }
     const { error } = await supabase.rpc('delete_my_account');
     if (error) return setDelErr('Could not delete the account. Try again.');
-    await supabase.auth.signOut(); nav('/signup', { replace: true });
+    await unregisterPushToken();
+    await supabase.auth.signOut();
+    nav('/signup', { replace: true });
   }
   const prefs = profile.notif_prefs || {};
 
