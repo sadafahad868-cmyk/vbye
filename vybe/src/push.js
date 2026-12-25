@@ -26,7 +26,12 @@ async function saveDeviceToken(token) {
 
 export async function initPushNotifications(navigateTo) {
   if (!isNative) return;
-  if (initialized) return;
+  if (initialized) {
+    const { PushNotifications } = await import('@capacitor/push-notifications');
+    const permission = await PushNotifications.checkPermissions();
+    if (permission.receive === 'granted') await PushNotifications.register();
+    return;
+  }
   if (initPromise) return initPromise;
 
   navigate = navigateTo;
