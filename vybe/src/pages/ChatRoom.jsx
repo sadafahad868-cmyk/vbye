@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { friendlyChatError } from '../lib/validate';
 import { resizeImage } from '../lib/image';
 import { signMany } from '../lib/storage';
+import { logError } from '../lib/logError';
 import Avatar from '../components/Avatar';
 import ReportForm from '../components/ReportForm';
 
@@ -40,6 +41,31 @@ export default function ChatRoom() {
   const lastTyping = useRef(0);
   const ids = useRef(new Set());
   const skipScroll = useRef(false);
+  const pendingRead = useRef(false);
+
+  async function markRead() {
+    pendingRead.current = false;
+    const results = await Promise.allSettled([
+      supabase.rpc('mark_read', { p_cid: id }),
+      supabase.from('notifications')
+        .update({ read_at: new Date().toISOString() })
+        .eq('user_id', user.id)
+        .eq('type', 'message')
+        .eq('entity_id', id)
+        .is('read_at', null),
+    ]);
+    let failed = false;
+    results.forEach((result, index) => {
+      if (result.status === 'rejected') {
+        failed = true;
+        logError(index === 0 ? 'mark_read RPC' : 'mark message notifications read', result.reason);
+      } else if (result.value.error) {
+        failed = true;
+        logError(index === 0 ? 'mark_read RPC' : 'mark message notifications read', result.value.error);
+      }
+    });
+    if (failed) pendingRead.current = true;
+  }
 
   async function loadMsgs(before) {
     let q = supabase.from('messages').select(COLS).eq('conversation_id', id).order('created_at', { ascending: false }).limit(PAGE);
@@ -71,9 +97,18 @@ export default function ChatRoom() {
       const mine = (m || []).find((x) => x.user_id === user.id);
       if (!mine || mine.status !== 'active') return setState('pending');
       await loadMsgs(null);
-      supabase.rpc('mark_read', { p_cid: id });
+      if (document.visibilityState === 'visible') await markRead();
+      else pendingRead.current = true;
     })();
   }, [id, key]); // eslint-disable-line
+
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible' && pendingRead.current) markRead();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, [id, user.id]); // eslint-disable-line
 
   useEffect(() => {
     supabase.from('purchases').select('theme:themes!purchases_theme_id_fkey(config, kind)').eq('status', 'paid')
@@ -90,7 +125,10 @@ export default function ChatRoom() {
         if (r.image_path) { const u = await signMany('chat-images', [r.image_path]); setUrls((o) => ({ ...o, ...u })); }
         skipScroll.current = false;
         setMsgs((o) => [...o, { ...r, reactions: [] }]);
-        if (r.sender_id !== user.id) supabase.rpc('mark_read', { p_cid: id });
+        if (r.sender_id !== user.id) {
+          if (document.visibilityState === 'visible') await markRead();
+          else pendingRead.current = true;
+        }
       })
       .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'messages' }, ({ old }) => setMsgs((o) => o.filter((m) => m.id !== old.id)))
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'message_reactions' }, ({ new: r }) =>
